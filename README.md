@@ -1,6 +1,6 @@
 # FlexPaste-Solo - Smart Clipboard Templates
 
-[![version](https://img.shields.io/badge/version-1.5.5-blue)](projects/app/manifest.json)
+[![version](https://img.shields.io/badge/version-1.5.6-blue)](projects/app/manifest.json)
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/egmememialdjhohecnfkimpablkjfabg?logo=google-chrome&logoColor=white&label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/egmememialdjhohecnfkimpablkjfabg)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Privacy: Local by default](https://img.shields.io/badge/Privacy-Local%20by%20default-brightgreen)](PRIVACY.md)

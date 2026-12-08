@@ -280,6 +280,83 @@ function showToast(message) {
   }, 2500);
 }
 
+let confirmDialogQueue = Promise.resolve();
+
+/**
+ * ブラウザ標準の confirm() / alert() の代わりに、自前のモーダルダイアログを表示する。
+ * 確認型では確定で true、キャンセル・背景クリック・Escapeで false を返す。
+ * 通知型（showCancel=false）では閉じるボタンだけを表示する。
+ * 同時に複数呼ばれた場合は順番に表示する。
+ *
+ * @param {string} message 表示するメッセージ。
+ * @param {{showCancel?: boolean}} [options] キャンセルボタンを表示するか。
+ * @returns {Promise<boolean>} 確定されたかどうか。
+ */
+function showConfirmDialog(message, { showCancel = true } = {}) {
+  const run = () => new Promise((resolve) => {
+    const scrim = document.getElementById('confirm-dialog-scrim');
+    const messageEl = document.getElementById('confirm-dialog-message');
+    const cancelBtn = document.getElementById('confirm-dialog-cancel-btn');
+    const okBtn = document.getElementById('confirm-dialog-ok-btn');
+    if (!scrim || !messageEl || !cancelBtn || !okBtn) {
+      resolve(false);
+      return;
+    }
+    const trigger = document.activeElement;
+    messageEl.textContent = message;
+    cancelBtn.textContent = getMessage('cancel');
+    cancelBtn.style.display = showCancel ? '' : 'none';
+    okBtn.textContent = getMessage(showCancel ? 'confirm' : 'closeBtn');
+    scrim.style.display = 'flex';
+
+    const buttons = showCancel ? [cancelBtn, okBtn] : [okBtn];
+    const finish = (result) => {
+      scrim.style.display = 'none';
+      cancelBtn.onclick = null;
+      okBtn.onclick = null;
+      scrim.onclick = null;
+      scrim.onkeydown = null;
+      if (trigger && typeof trigger.focus === 'function' && trigger.isConnected) {
+        trigger.focus();
+      }
+      resolve(result);
+    };
+    cancelBtn.onclick = () => finish(false);
+    okBtn.onclick = () => finish(true);
+    scrim.onclick = (e) => {
+      if (e.target === scrim) finish(false);
+    };
+    scrim.onkeydown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        finish(false);
+      } else if (e.key === 'Tab') {
+        const index = buttons.indexOf(document.activeElement);
+        const next = e.shiftKey
+          ? buttons[(index - 1 + buttons.length) % buttons.length]
+          : buttons[(index + 1) % buttons.length];
+        e.preventDefault();
+        next.focus();
+      }
+    };
+    // 破壊的な操作の誤確定を防ぐため、確認型ではキャンセル側に初期フォーカスする。
+    (showCancel ? cancelBtn : okBtn).focus();
+  });
+  const result = confirmDialogQueue.then(run, run);
+  confirmDialogQueue = result.then(() => {}, () => {});
+  return result;
+}
+
+/**
+ * ブラウザ標準の alert() の代わりに、閉じるボタンだけの自前ダイアログを表示する。
+ *
+ * @param {string} message 表示するメッセージ。
+ * @returns {Promise<boolean>} 閉じられたら解決する。
+ */
+function showAlertDialog(message) {
+  return showConfirmDialog(message, { showCancel: false });
+}
+
 /** 同期方法を選択するモーダルを初期状態で開く。 */
 function openSyncModal() {
   const syncModalScrim = document.getElementById('sync-modal-scrim');
@@ -1098,10 +1175,12 @@ function renderCategoryEditor() {
     });
 
     // Delete Template
-    deleteBtn.addEventListener('click', () => {
+    deleteBtn.addEventListener('click', async () => {
       const prompt = getMessage('confirmDeleteTemplate', tpl.title || getMessage('untitledTemplate'));
-      if (confirm(prompt)) {
-        currentCat.templates.splice(tplIndex, 1);
+      if (await showConfirmDialog(prompt)) {
+        const index = currentCat.templates.indexOf(tpl);
+        if (index === -1) return;
+        currentCat.templates.splice(index, 1);
         saveStorage(true);
         renderCategoryEditor();
       }
@@ -1513,15 +1592,18 @@ function setupEventHandlers() {
   });
 
   // Delete Category
-  document.getElementById('btn-delete-category').addEventListener('click', () => {
+  document.getElementById('btn-delete-category').addEventListener('click', async () => {
     const currentCat = appState.categories.find(c => c.id === appState.selectedCategoryId);
     if (!currentCat) return;
 
     const prompt = getMessage('confirmDeleteCategory', currentCat.title || getMessage('untitledCategory'));
-    if (confirm(prompt)) {
+    if (await showConfirmDialog(prompt)) {
+      if (!appState.categories.some(c => c.id === currentCat.id)) return;
       invalidateClipboardPermissionSync(currentCat.id);
-      appState.categories = appState.categories.filter(c => c.id !== appState.selectedCategoryId);
-      appState.selectedCategoryId = appState.categories.length > 0 ? appState.categories[0].id : null;
+      appState.categories = appState.categories.filter(c => c.id !== currentCat.id);
+      if (appState.selectedCategoryId === currentCat.id) {
+        appState.selectedCategoryId = appState.categories.length > 0 ? appState.categories[0].id : null;
+      }
       saveStorage(true);
       syncClipboardPermissions();
       renderCategoryList();
@@ -1726,7 +1808,7 @@ function setupEventHandlers() {
 
     const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB limit to prevent DoS
     if (file.size > MAX_FILE_SIZE) {
-      alert(getMessage('alertImportFailed', 'File too large (max 5MB)'));
+      showAlertDialog(getMessage('alertImportFailed', 'File too large (max 5MB)'));
       fileInput.value = '';
       return;
     }
@@ -1750,10 +1832,10 @@ function setupEventHandlers() {
           renderCategoryEditor();
           showToast(getMessage('toastRestored'));
         } else {
-          alert(getMessage('alertInvalidImport'));
+          showAlertDialog(getMessage('alertInvalidImport'));
         }
       } catch (err) {
-        alert(getMessage('alertImportFailed', err.message));
+        showAlertDialog(getMessage('alertImportFailed', err.message));
       }
     };
     reader.readAsText(file);
@@ -1768,8 +1850,8 @@ function setupEventHandlers() {
   window.addEventListener('resize', updateTemplateScrollShadows);
 
   // Reset to Defaults
-  document.getElementById('btn-reset').addEventListener('click', () => {
-    if (confirm(getMessage('confirmReset'))) {
+  document.getElementById('btn-reset').addEventListener('click', async () => {
+    if (await showConfirmDialog(getMessage('confirmReset'))) {
       invalidateClipboardPermissionSync();
       appState.settings = JSON.parse(JSON.stringify(DEFAULT_DATA.settings));
       appState.categories = JSON.parse(JSON.stringify(DEFAULT_DATA.categories));
