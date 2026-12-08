@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.5.8] - 2026-12-08
+
+### English
+
+- Rewrote the README so the Japanese text is a full counterpart of the English text, section for section (overview, key features, privacy and security, installation, usage, disclaimer and license), and added the standard Language / 言語 switcher. No behaviour change.
+
+### 日本語
+
+- README の日本語を、英語の全節（概要、主な機能、プライバシーとセキュリティ、インストール、使い方、免責事項・ライセンス）に対応する全文に書き直し、シリーズ標準の言語切替（Language / 言語）を追加しました。動作の変更はありません。
+
 ## [1.5.7] - 2026-12-08
 
 ### English
