@@ -4,7 +4,7 @@
     "description": "App Name"
   },
   "appDesc": {
-    "message": "Right-click templates with dynamic date/time variables. Insert formatted clipboard text & AI prompts instantly - local by default.",
+    "message": "Right-click date/time templates. Insert formatted text & AI prompts instantly. Local by default (sync optional, off by default).",
     "description": "App Description"
   },
   "appShortName": {

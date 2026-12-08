@@ -1,12 +1,9 @@
 # FlexPaste-Solo - Smart Clipboard Templates
 
+[![version](https://img.shields.io/badge/version-1.5.5-blue)](projects/app/manifest.json)
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/egmememialdjhohecnfkimpablkjfabg?logo=google-chrome&logoColor=white&label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/egmememialdjhohecnfkimpablkjfabg)
-[![version](https://img.shields.io/badge/version-1.5.4-blue)](projects/app/manifest.json)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Privacy: Local-First](https://img.shields.io/badge/Privacy-Local--First-brightgreen)](PRIVACY.md)
-[![Manifest V3](https://img.shields.io/badge/Manifest-V3-orange)](projects/app/manifest.json)
-[![Tests](https://img.shields.io/github/actions/workflow/status/masanori-satake/FlexPaste-Solo/code-quality.yml?branch=main&label=Tests)](https://github.com/masanori-satake/FlexPaste-Solo/actions/workflows/code-quality.yml)
-[![Pure Vanilla JS](https://img.shields.io/badge/Pure%20Vanilla%20JS-Zero%20Dependencies-informational?logo=javascript&logoColor=white)](PRIVACY.md)
+[![Privacy: Local by default](https://img.shields.io/badge/Privacy-Local%20by%20default-brightgreen)](PRIVACY.md)
 
 A privacy-focused **chrome-extension**, **clipboard-manager**, and **text-formatter** that allows you to instantly insert pre-configured categorized templates and dynamic variables directly from the right-click context menu.
 
