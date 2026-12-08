@@ -4,7 +4,7 @@
     "description": "App Name"
   },
   "appDesc": {
-    "message": "右クリックで定型文を高速ペースト。時刻の丸め、将来日付計算、コピー文字列の自動加工で日報やAIプロンプト入力を効率化。",
+    "message": "右クリックで定型文を高速ペースト。時刻の丸め、将来日付計算、コピー文字列の自動加工で日報やAIプロンプト入力を効率化。標準はローカル（同期は任意・初期OFF）。",
     "description": "App Description"
   },
   "appShortName": {
