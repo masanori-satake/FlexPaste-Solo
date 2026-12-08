@@ -1191,6 +1191,12 @@ a.solo-store-icon:hover {
   margin-top: 8px;
 }
 
+.confirm-dialog-message {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
 .btn.disabled {
   opacity: 0.5;
   cursor: not-allowed;
