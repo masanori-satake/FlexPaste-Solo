@@ -1,11 +1,13 @@
 # FlexPaste-Solo - Smart Clipboard Templates
 
-[![version](https://img.shields.io/badge/version-1.5.6-blue)](projects/app/manifest.json)
+[![version](https://img.shields.io/badge/version-1.5.7-blue)](projects/app/manifest.json)
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/egmememialdjhohecnfkimpablkjfabg?logo=google-chrome&logoColor=white&label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/egmememialdjhohecnfkimpablkjfabg)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Privacy: Local by default](https://img.shields.io/badge/Privacy-Local%20by%20default-brightgreen)](PRIVACY.md)
 
 A privacy-focused **chrome-extension**, **clipboard-manager**, and **text-formatter** that allows you to instantly insert pre-configured categorized templates and dynamic variables directly from the right-click context menu.
+
+Store listing copy (canonical): [store-listing/](store-listing/README.md) (Chrome / Edge)
 
 ## Overview
 
