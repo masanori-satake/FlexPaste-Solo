@@ -71,10 +71,10 @@ Microsoft Edge Add-ons（Partner Center）のプライバシー関連入力（�
 
 - 唯一の目的（日本語）: 右クリックメニューから、カテゴリ別定型文と日付・時刻などの動的変数を組み合わせて入力欄へ即座に貼り付けること。
 - Single purpose (English): Insert categorized text templates combined with dynamic variables such as dates and times into text fields from the right-click menu.
-- データ収集の申告: 開発者はユーザーデータを収集しない。標準ではテンプレート・設定は `chrome.storage.local` のみに保存される。任意の「端末間同期（β）」（初期 OFF）を有効にした場合のみ、設定とテンプレートがブラウザ標準の同期機能 `chrome.storage.sync` 経由で同一アカウントの端末間に保存・同期される（開発者や第三者へ送信されることはない）。この同期の扱いを申告文に明記する。
+- データ収集の申告: 開発者はユーザーデータを収集しない。標準ではテンプレート・設定は `chrome.storage.local` のみに保存される。任意の「端末間同期（β）」（初期 OFF）を有効にした場合のみ、設定とテンプレートがブラウザ標準の同期機能 `chrome.storage.sync` 経由で同一アカウントの端末間に保存・同期される（ブラウザ提供元のアカウント同期サービスで処理される。開発者がデータを受け取ることはない）。この同期の扱いを申告文に明記する。
 - 外部通信: ブラウザ同期を除き、外部サーバー通信・クラウド API・テレメトリ・アクセス解析・追跡スクリプトは一切ない。
 - リモートコード: 使用しない（同梱コードのみで動作）。
-- 権限の理由: `contextMenus` は右クリックメニューにカテゴリと定型文を表示するため。`storage` はテンプレートと設定を保持するため。`activeTab` / `scripting` は、ユーザーが定型文を選択した際にアクティブなタブの入力要素へテキストを挿入するため。任意権限 `clipboardRead` / `clipboardWrite` は、クリップボード文字列の加工・挿入を使う場合にのみ、ユーザーの許可を得て使用する。
+- 権限の理由: `contextMenus` は右クリックメニューにカテゴリと定型文を表示するため。`storage` はテンプレートと設定を保持するため。`activeTab` / `scripting` は、ユーザーが定型文を選択した際にアクティブなタブの入力要素へテキストを挿入するため。任意権限 `clipboardRead` / `clipboardWrite` は、ユーザーの許可を得て使用する。クリップボード文字列の加工・挿入に加え、ペースト入力モードを有効にしたカテゴリでは、クリップボード変数を含まないテンプレートでも展開後の文字列をクリップボードに書き込んでから貼り付ける。
 - プライバシーポリシー URL: `https://masanori-satake.github.io/FlexPaste-Solo/privacy.html` （`projects/web/privacy.html`）
 
 ## 提出時チェック
