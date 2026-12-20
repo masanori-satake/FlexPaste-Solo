@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FlexPaste-Solo - Privacy Policy</title>
+  <title>Privacy Policy / プライバシーポリシー - FlexPaste-Solo</title>
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -37,42 +37,50 @@
 
   <main class="site-content">
     <div class="doc-container">
-      <h1>
-        <span class="lang-en">Privacy Policy</span>
-        <span class="lang-ja">プライバシーポリシー</span>
-      </h1>
-
+      <h1>Privacy Policy / プライバシーポリシー</h1>
+      <p><span class="lang-en">Extension: FlexPaste-Solo (Local by default) / Last updated: 2026-12-20 / Developer: masanori-satake</span><span class="lang-ja">対象拡張機能：FlexPaste-Solo（標準はローカル（同期は任意・初期OFF））／最終更新日：2026-12-20／開発者：masanori-satake</span></p>
       <section>
-        <h2>
-          <span class="lang-en">Local by Default</span>
-          <span class="lang-ja">標準はローカル完結</span>
-        </h2>
-        <p>
-          <span class="lang-en">By default, FlexPaste-Solo operates completely offline inside your browser and does not send any data to external servers, cloud services, or remote analytics endpoints. Only if you explicitly enable cross-device sync (beta, off by default) are your settings and templates stored and synchronized across devices on the same account through the browser provider's account sync service (chrome.storage.sync). The developer never receives your data.</span>
-          <span class="lang-ja">FlexPaste-Solo は標準ではブラウザ内で完全に完結して動作し、外部サーバー、クラウドサービス、リモートアナリティクスへのデータ送信は一切行われません。「端末間同期（β）」（初期 OFF）を明示的に有効にした場合のみ、設定とテンプレートがブラウザ提供元のアカウント同期サービス（chrome.storage.sync）を通じて同一アカウントの端末間に保存・同期されます。開発者がデータを受け取ることはありません。</span>
-        </p>
+        <h2><span class="lang-en">1. Basic policy</span><span class="lang-ja">1. 基本方針</span></h2>
+        <p><span class="lang-en">FlexPaste-Solo is Local by default: cross-device sync is optional and off by default. The developer does not collect user data. The extension contains no telemetry, analytics, advertising, or tracking.</span><span class="lang-ja">FlexPaste-Solo は標準はローカル（Local by default）で、端末間同期は任意・初期OFFです。開発者はユーザーデータを収集しません。本拡張機能にはテレメトリ、アクセス解析、広告、追跡の仕組みはありません。</span></p>
       </section>
-
       <section>
-        <h2>
-          <span class="lang-en">No Data Collection or Tracking</span>
-          <span class="lang-ja">データ収集・トラッキングなし</span>
-        </h2>
-        <p>
-          <span class="lang-en">We do not collect, track, or share any personal information, browsing history, input content, or usage metrics. By default, all template snippets and category configurations are stored strictly within local storage (<code>chrome.storage.local</code>); they are synchronized off-device only when cross-device sync is enabled, as described above.</span>
-          <span class="lang-ja">個人情報、閲覧履歴、入力テキスト、利用状況データ等の収集や追跡は一切行いません。定型文テンプレートやカテゴリ設定は、標準ではローカルストレージ（<code>chrome.storage.local</code>）にブラウザ内にのみ保存され、上記の端末間同期を有効にした場合にのみ端末外へ同期されます。</span>
-        </p>
+        <h2><span class="lang-en">2. Data handled and where it is stored</span><span class="lang-ja">2. 扱うデータと保存場所</span></h2>
+        <ul>
+          <li><span class="lang-en">chrome.storage.local (always): your categories and templates (titles, template text, per-category default values def_1–def_3, time adjustment, and paste-mode flag) and settings (workdays and whether sync is enabled on this device).</span><span class="lang-ja">chrome.storage.local（常時）：カテゴリと定型文（タイトル、定型文の本文、カテゴリ別の既定値 def_1〜def_3、時刻調整、貼り付け方式のフラグ）と設定（稼働曜日と、この端末で同期が有効かどうか）。</span></li>
+          <li><span class="lang-en">chrome.storage.sync (only if you enable cross-device sync): the same categories/templates and settings, except the per-device sync on/off flag itself. They are stored and synced through the browser provider&#x27;s account sync service to other browsers signed in to the same account. The developer never receives them.</span><span class="lang-ja">chrome.storage.sync（端末間同期を有効にした場合のみ）：同じカテゴリ／定型文と設定。ただし端末ごとの同期ON/OFFフラグ自体は除きます。これらはブラウザ提供元のアカウント同期サービスを通じて、同一アカウントでログインした他のブラウザへ保存・同期されます。開発者が受け取ることはありません。</span></li>
+          <li><span class="lang-en">In memory / in the page only: text you type into a template prompt, and clipboard text read only when a template you selected contains a clipboard variable ({{clipboard}} and variants). The resulting text is inserted into the input field of the tab you are using and is not stored by the extension.</span><span class="lang-ja">メモリ／ページ内のみ：定型文の入力欄へ入力した文字列と、選択した定型文にクリップボード変数（{{clipboard}} とその変種）が含まれる場合にのみ読み取るクリップボード文字列。生成された文字列は使用中のタブの入力欄へ挿入され、本拡張機能に保存されることはありません。</span></li>
+        </ul>
+        <p><span class="lang-en">Only on your explicit action does the extension download a backup JSON file (settings and categories) to your device, or read a backup file you choose for import. Backups are not sent anywhere by the extension.</span><span class="lang-ja">明示的な操作のときにのみ、バックアップ JSON ファイル（設定とカテゴリ）を利用者の端末へダウンロードしたり、取り込みのために選んだバックアップファイルを読み取ったりします。バックアップが本拡張機能によってどこかへ送信されることはありません。</span></p>
       </section>
-
       <section>
-        <h2>
-          <span class="lang-en">Open Source & Transparency</span>
-          <span class="lang-ja">オープンソースと透明性</span>
-        </h2>
-        <p>
-          <span class="lang-en">FlexPaste-Solo is built using standard Vanilla JavaScript with zero third-party framework or library dependencies. The source code is publicly accessible on GitHub under the MIT license.</span>
-          <span class="lang-ja">FlexPaste-Solo はサードパーティ製ライブラリを一切使用しない Vanilla JavaScript で構築されています。ソースコードは GitHub 上で公開されており、誰でも検証可能です。</span>
-        </p>
+        <h2><span class="lang-en">3. External transmission</span><span class="lang-ja">3. 外部送信</span></h2>
+        <p><span class="lang-en">By default, none: with sync off, the extension makes no network requests of its own (no fetch, XMLHttpRequest, or WebSocket) and sends nothing to the developer or any external server. There is no relay server.</span><span class="lang-ja">標準では、ありません。同期がOFFのとき、本拡張機能は自らネットワーク通信（fetch、XMLHttpRequest、WebSocket）を行わず、開発者や外部サーバーへ何も送信しません。中継サーバーもありません。</span></p>
+        <p><span class="lang-en">If you explicitly enable cross-device sync (beta, off by default), categories/templates and settings are written to chrome.storage.sync and are therefore transmitted to and stored by the browser provider&#x27;s account sync service, and synced to your other browsers on the same account. That is the only external transmission, and it goes to your browser account, not to the developer.</span><span class="lang-ja">端末間同期（β、初期OFF）を明示的に有効にした場合、カテゴリ／定型文と設定が chrome.storage.sync へ書き込まれ、ブラウザ提供元のアカウント同期サービスへ送信・保存され、同一アカウントの他のブラウザへ同期されます。外部送信はこれだけであり、送信先は開発者ではなく利用者のブラウザアカウントです。</span></p>
+      </section>
+      <section>
+        <h2><span class="lang-en">4. Permissions and their purposes</span><span class="lang-ja">4. 権限の利用目的</span></h2>
+        <ul>
+          <li><span class="lang-en">contextMenus — to show your categories and templates in the right-click menu.</span><span class="lang-ja">contextMenus：右クリックメニューにカテゴリと定型文を表示するため。</span></li>
+          <li><span class="lang-en">storage — to save categories, templates, and settings in chrome.storage.local, and in chrome.storage.sync when sync is enabled.</span><span class="lang-ja">storage：カテゴリ、定型文、設定を chrome.storage.local に保存し、同期有効時は chrome.storage.sync にも保存するため。</span></li>
+          <li><span class="lang-en">activeTab / scripting — when you select a template, to run a small script in the current tab that shows any prompt dialog, reads the clipboard if the template asks for it, and inserts the resulting text into the input field.</span><span class="lang-ja">activeTab／scripting：定型文を選択したときに現在のタブで小さなスクリプトを実行し、入力ダイアログの表示、定型文が求める場合のクリップボード読み取り、生成文字列の入力欄への挿入を行うため。</span></li>
+          <li><span class="lang-en">Optional clipboardRead / clipboardWrite — requested only when you turn on paste mode (use_paste) for a category, so the inserted text can be written to and read from the clipboard for paste-style insertion.</span><span class="lang-ja">任意の clipboardRead／clipboardWrite：カテゴリの貼り付け方式（use_paste）を有効にした場合にのみ要求し、貼り付け形式の挿入のためにクリップボードへの書き込みと読み取りを行うため。</span></li>
+        </ul>
+      </section>
+      <section>
+        <h2><span class="lang-en">5. Retention and deletion</span><span class="lang-ja">5. 保持と削除</span></h2>
+        <p><span class="lang-en">Local data remains until you edit or reset it, uninstall the extension, or delete the extension&#x27;s site data in the browser. Turning sync off on a device stops further syncing from that device, but does not by itself delete data already stored in chrome.storage.sync; synced data is managed by the browser provider&#x27;s account sync and can be removed through the browser&#x27;s sync/account settings, and may be restored if you reinstall and enable sync again on the same account. Backup files you downloaded are outside the extension and must be deleted where you saved them.</span><span class="lang-ja">ローカルデータは、編集・初期化するか、拡張機能をアンインストールするか、ブラウザで拡張機能のサイトデータを削除するまで残ります。端末で同期をOFFにするとその端末からの以降の同期は止まりますが、chrome.storage.sync に既に保存されたデータ自体はそれだけでは削除されません。同期済みデータはブラウザ提供元のアカウント同期で管理され、ブラウザの同期／アカウント設定から削除でき、同一アカウントで再インストールして同期を再度有効にすると復元されることがあります。ダウンロードしたバックアップファイルは拡張機能の管理外のため、保存先で削除してください。</span></p>
+      </section>
+      <section>
+        <h2><span class="lang-en">6. Disclosure to third parties</span><span class="lang-ja">6. 第三者提供</span></h2>
+        <p><span class="lang-en">None, other than the optional browser-account sync described in section 3, which you enable yourself. The developer does not receive your data, and no data is sold or shared with third parties.</span><span class="lang-ja">第3節の、利用者自身が有効にするブラウザアカウント同期を除き、ありません。開発者がデータを受け取ることはなく、第三者へ販売・提供することもありません。</span></p>
+      </section>
+      <section>
+        <h2><span class="lang-en">7. Changes to this policy</span><span class="lang-ja">7. ポリシーの変更</span></h2>
+        <p><span class="lang-en">If this policy changes, the updated policy will be published on this page and the last-updated date above will be revised.</span><span class="lang-ja">本ポリシーを変更する場合は、本ページを更新し、冒頭の最終更新日を改めます。</span></p>
+      </section>
+      <section>
+        <h2><span class="lang-en">8. Contact</span><span class="lang-ja">8. 問い合わせ</span></h2>
+        <p><span class="lang-en">Questions about this policy or the extension can be sent via GitHub Issues: https://github.com/masanori-satake/FlexPaste-Solo/issues</span><span class="lang-ja">本ポリシーまたは本拡張機能に関する問い合わせは、GitHub Issues（https://github.com/masanori-satake/FlexPaste-Solo/issues）へお願いいたします。</span></p>
       </section>
     </div>
   </main>
