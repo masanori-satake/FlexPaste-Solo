@@ -1,15 +1,22 @@
-# プライバシーポリシー (Privacy Policy)
+# Privacy Policy / プライバシーポリシー - FlexPaste-Solo
 
-**FlexPaste-Solo** は、ユーザーのプライバシー保護を最優先事項として設計されています。
+Last updated: 2026-12-20 / 最終更新日：2026-12-20
 
-## データ収集および送信の禁止 (Local First & 外部送信なし)
+The canonical privacy policy is published at
+<https://masanori-satake.github.io/FlexPaste-Solo/privacy.html>
+(source: `projects/web/privacy.html`).
 
-1. **外部通信および追跡の不在:** 本拡張機能は開発者の外部サーバー通信、クラウドAPI呼び出し、テレメトリ、アクセス解析（Google Analytics 等）やサードパーティ製追跡スクリプトを一切行いません。
-2. **データの保存および同期場所:** 設定したカテゴリ、テンプレート、システム設定は、デフォルトでユーザーのブラウザ内ストレージ (`chrome.storage.local`) に保存されます。ユーザーが「端末間同期(β)」を明示的に有効にした場合のみ、ブラウザ標準のアカウント同期機能 (`chrome.storage.sync`) 経由で同一アカウント・同一ブラウザ間に限定して保存・同期されます。
-3. **開発者へのデータ送信なし:** データが開発者に送信されることは一切ありません。端末間同期を有効にした場合のみ、設定とテンプレートがブラウザ提供元のアカウント同期サービス（`chrome.storage.sync`）で処理され、同一アカウントの端末間に保存・同期されます。
+正本のプライバシーポリシーは
+<https://masanori-satake.github.io/FlexPaste-Solo/privacy.html>
+に公開しています（原稿：`projects/web/privacy.html`）。
 
-## パーミッションの利用目的
-
-- `contextMenus`: 右クリックメニューにカテゴリおよび定型文を表示するため。
-- `storage`: ユーザーが作成したテンプレートおよび設定をローカルに保持するため。
-- `activeTab` / `scripting`: ユーザーが定型文を選択した際、アクティブなタブの入力要素へテキストを挿入するため。
+Summary / 概要: FlexPaste-Solo is Local by default; cross-device sync
+via `chrome.storage.sync` is optional and off by default. Categories,
+templates, and settings are stored in `chrome.storage.local`, and in
+`chrome.storage.sync` only when you enable sync. The developer does not
+collect user data.
+FlexPaste-Solo は標準はローカル（Local by default）で、
+`chrome.storage.sync` による端末間同期は任意・初期OFFです。カテゴリ、
+定型文、設定は `chrome.storage.local` に保存され、同期を有効にした場合
+にのみ `chrome.storage.sync` にも保存されます。開発者はユーザーデータを
+収集しません。

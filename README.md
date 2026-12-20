@@ -3,7 +3,7 @@
 [![version](https://img.shields.io/badge/version-1.5.9-blue)](projects/app/manifest.json)
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/egmememialdjhohecnfkimpablkjfabg?logo=google-chrome&logoColor=white&label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/egmememialdjhohecnfkimpablkjfabg)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Privacy: Local by default](https://img.shields.io/badge/Privacy-Local%20by%20default-brightgreen)](PRIVACY.md)
+[![Privacy: Local by default](https://img.shields.io/badge/Privacy-Local%20by%20default-brightgreen)](https://masanori-satake.github.io/FlexPaste-Solo/privacy.html)
 
 <p align="center">
   <strong>Language / 言語:</strong> <a href="#english">English</a> | <a href="#japanese">日本語</a>
@@ -38,7 +38,7 @@ Repeatedly typing or copying repetitive messages, dates, times, or structured no
 
 - **Local-First:** Operates within your browser by default and saves settings and templates in `chrome.storage.local`. When sync is enabled, settings and templates are synchronized off-device via Chrome Sync (`chrome.storage.sync`). Excluding Chrome Sync, no external server communication, tracking, telemetry, or remote analytics are performed.
 - **Zero Third-Party Dependencies:** Written in Pure Vanilla JS with no external libraries or heavy build toolchains.
-- **No Data Collection:** The developer does not collect your templates, dynamic variables, or clipboard data. Only when sync is enabled are settings and templates saved and synced via Chrome Sync. See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md) for details.
+- **No Data Collection:** The developer does not collect your templates, dynamic variables, or clipboard data. Only when sync is enabled are settings and templates saved and synced via Chrome Sync. See [Privacy Policy](https://masanori-satake.github.io/FlexPaste-Solo/privacy.html) and [SECURITY.md](SECURITY.md) for details.
 
 ### Installation
 
@@ -93,7 +93,7 @@ This software is provided "as is" without warranty of any kind. The developer as
 
 - **ローカルファースト:** 既定ではブラウザの中で動作し、設定と定型文を `chrome.storage.local` に保存します。同期を有効にした場合は、Chrome Sync（`chrome.storage.sync`）を通じて設定と定型文が端末の外へ同期されます。この Chrome Sync を除き、外部サーバーとの通信、トラッキング、テレメトリ、遠隔の解析は行いません。
 - **外部ライブラリなし:** Pure Vanilla JS で書かれており、外部ライブラリや重いビルドツールは使っていません。
-- **データ収集なし:** 開発者が、定型文や動的変数、クリップボードの内容を収集することはありません。同期を有効にした場合にだけ、設定と定型文が Chrome Sync を通じて保存・同期されます。詳しくは [PRIVACY.md](PRIVACY.md) と [SECURITY.md](SECURITY.md) をご覧ください。
+- **データ収集なし:** 開発者が、定型文や動的変数、クリップボードの内容を収集することはありません。同期を有効にした場合にだけ、設定と定型文が Chrome Sync を通じて保存・同期されます。詳しくは[プライバシーポリシー](https://masanori-satake.github.io/FlexPaste-Solo/privacy.html)と [SECURITY.md](SECURITY.md) をご覧ください。
 
 ### インストール
 
